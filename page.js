@@ -52,7 +52,7 @@ function player(id,region,label,seconds,draw,start=.015){
  }
  let segment=null;
  function set(v,auto){segment=null;t=v;running=auto;update();render()}
- function replayPart(start,end){set(start,true);segment={end,speed:(end-start)*seconds/3.6}}
+ function replayPart(start,end,duration){set(start,true);segment={end,speed:(end-start)*seconds/duration}}
  play.onclick=()=>set(!running&&t>=1?0:t,!running);
  bar.oninput=()=>set(+bar.value/1000,false);
  again.onclick=()=>set(0,true);
@@ -97,7 +97,7 @@ for(const [id,title,brief,first,last,fi,la] of tasks){
  render();redraws.push(render)
 }
 const names={
- C03:['Continuous reorientation','The L-shaped body starts and ends level. Between the central blocks, it turns from 75° to 20° as it slides. Turning in place at either end of this slide would cause a collision.','Watch the turn'],
+ C03:['Continuous reorientation','The body starts and ends horizontal, but the middle passage is too narrow for it to stay that way. It turns upright around the first bend and levels out around the second.','Follow both bends'],
  C04:['Concavity-aware maneuvering','Four posts sit inside alternating slots of the body. A short slide frees room to turn, letting the arms disengage one after another.','Watch the four posts'],
  C01:['Preparatory reorientation','The body turns before reaching the baffles. Its wide ends need different angles to clear the alternating gaps.','Turn before entry'],
  C02:['Route selection','The upper branch allows a little forward motion but no complete passage. The body backs out and crosses through the lower branch.','Switch to the lower branch'],
@@ -146,8 +146,7 @@ mechPlayer=player('#mechanismControls','#details','mechanism',11,p=>{
  $('#mstate').textContent=s.times?('t = '+f.time.toFixed(1)+' s   ·   '+(f.time>=19.3&&f.time<26.2?'Waiting between gates':f.time>=12&&f.time<=22?'First gate open':f.time>=26&&f.time<=35?'Second gate open':'Lower gates closed')):s.moves?(p===1?'Goal reached':f.k==='T'?'Main body moving':'Moving piece '+f.k):'x = '+f.b.T[0].toFixed(1)+'    y = '+f.b.T[1].toFixed(1)+'    θ = '+Math.round(f.b.T[2])+'°'
 },.09);
 $('#turnAt').onclick=()=>{
- const {clock,T}=tracks.C03;
- mechPlayer.replayPart(clock[2]/T,clock[3]/T)
+ mechPlayer.replayPart(0,1,16.5)
 };
 $('#waitAt').onclick=()=>mechPlayer.set(24/tracks.C07.T,false);
 const replayLabels=['Island detour','Two fixed posts'];
