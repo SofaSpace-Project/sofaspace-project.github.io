@@ -210,7 +210,10 @@ footer{font-size:14px;padding-block:27px;color:var(--mute);border-top:1px solid 
  #citation pre{font-size:12px;padding:16px}#citation h2{font-size:32px}#copy{padding:0 13px;font-size:13px}
  footer{font-size:12px;align-items:flex-start}footer a{white-space:nowrap}
 }
-@media(max-width:390px){.opening .pill{padding-inline:8px}.people{font-size:14px;gap:13px}.title{font-size:17px}}
+@media(min-width:641px) and (max-width:760px){.opening .pill{padding-inline:11px}}
+@media(max-width:440px){.opening .pill{padding-inline:8px}}
+@media(max-width:374px){.opening .actions{max-width:250px}.opening .pill{padding-inline:12px}}
+@media(max-width:390px){.people{font-size:14px;gap:13px}.title{font-size:17px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
 
 h1{letter-spacing:-.054em}
